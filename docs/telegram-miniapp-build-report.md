@@ -1,23 +1,44 @@
 # GGI Telegram Mini App — Development Log
 
-## Scope
-Create a safe foundation for a repeatable church/business/nonprofit Mini App offer.
+**Date:** 2026-12-02 (US Eastern) / 2026-12-03 UTC  
+**Branch:** `feature/telegram-miniapp-platform`  
+**Draft PR:** https://github.com/Pastorreno/ggi-app-starter/pull/2
 
-## Inspected
-- Existing Telegram leadership repository and a Vercel deployment project.
-- GGI starter architecture, package versions and design principles.
-- Official Telegram Mini App launch/HTTPS requirements.
+## Scope completed
+Created an isolated, reusable demonstration foundation for GGI Solutions to offer Telegram Mini Apps to churches, businesses and nonprofits. Existing `main` and the separate leadership-pipeline Telegram app are unchanged.
 
-## Added to feature branch
-- Responsive interactive `/telegram-demo` route with three client archetypes.
-- Mini App WebApp readiness and expansion integration.
-- Architecture, security boundaries, go-live checklist and domain-less customer delivery plan.
+## Existing systems verified
+- `Pastorreno/ggi-app-starter` is a Next.js 16 / React 19 starter already connected to Vercel.
+- `Pastorreno/leadership-pipeline-telegram` has the `@twa-dev/sdk` dependency and a Vercel deployment history; not altered.
+- Official Telegram guidance confirms HTTPS-hosted Mini Apps, bot menu/profile/direct link launching and signed initData requirements.
 
-## Not yet completed
-- No production deployment.
-- No Telegram bot or channel is connected.
-- No auth, membership, payments, database migrations or client onboarding is live.
-- Build and device tests are pending.
+## Code added
+- `src/app/telegram-demo/page.tsx`: mobile-first church, business and nonprofit templates, with a three-way switch and clear demo-only actions.
+- Telegram WebApp `ready()` and `expand()` support when Telegram injects its WebApp object.
+- `docs/telegram-miniapp-platform.md`: architecture, security boundaries, data model and release checklist.
+- This build log.
 
-## Follow-up
-Run dependency installation, lint and Next.js build; publish preview only; integrate verified Telegram identity; pilot one church and one business before expanding.
+## Tested
+- Vercel preview deployment `dpl_H5GmMEuBeYqQCCh3C9P8EDReqV27`: **READY**.
+- HTTPS request to `/telegram-demo`: **HTTP 200 OK**.
+- Server-rendered HTML includes the preview header, church template and service cards.
+- Branch built using Vercel's Next.js pipeline; no production promotion occurred.
+- **Not tested:** interactive browser click flows, Telegram iOS/Android launch, authentication, data persistence or payments.
+
+## Preview URL
+https://ggi-app-starter-m12j3mfhc-pastorrenos-projects.vercel.app/telegram-demo
+
+Note: Vercel deployment protection may require authorized access. For Telegram customer launch, the final production Mini App URL must be reachable by Telegram clients.
+
+## Not completed
+- No Telegram bot/channel configured, no @BotFather changes.
+- No verified Telegram server authentication, membership, tenant database or organization dashboard.
+- No billing, payment processor or production customer onboarding.
+- No customer data imported, no existing live service changed.
+
+## Next safe milestone
+1. Implement server-side signed Telegram initData verification.
+2. Create Supabase multi-tenant schema with RLS and roles.
+3. Build admin onboarding/content CRUD behind verified authentication.
+4. Configure pilot bots with owner authorization in @BotFather.
+5. Test real Telegram launches on iOS and Android before production launch.
